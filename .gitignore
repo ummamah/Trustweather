@@ -8,3 +8,8 @@ __pycache__/
 .venv/
 venv/
 .~lock.*#
+*.docx
+*.xlsx
+README.md
+Implementation_plan_extracted.txt
+TrustWeather_Literature_Survey_Research_Papers.md
