@@ -1,0 +1,156 @@
+{
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "country": "India",
+  "default_coordinates": {
+    "latitude": 17.3850,
+    "longitude": 78.4867
+  },
+  "localities": {
+    "moosarambagh": {
+      "name": "Moosarambagh",
+      "aliases": ["moosarambagh bridge", "musa ram bagh", "mosarambagh"],
+      "latitude": 17.3712,
+      "longitude": 78.5085,
+      "zone": "East Zone",
+      "flood_risk": "critical",
+      "proximity_to_water": "Musi River causeway"
+    },
+    "musi river": {
+      "name": "Musi River Basin",
+      "aliases": ["musi", "musi river", "musi nala", "chaderghat bridge", "puranapul"],
+      "latitude": 17.3690,
+      "longitude": 78.4730,
+      "zone": "Central Zone",
+      "flood_risk": "critical",
+      "proximity_to_water": "River Basin"
+    },
+    "begumpet": {
+      "name": "Begumpet",
+      "aliases": ["begumpet", "begumpet railway station", "rasoolpura nala"],
+      "latitude": 17.4447,
+      "longitude": 78.4664,
+      "zone": "North Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "Hussain Sagar catchment"
+    },
+    "charminar": {
+      "name": "Charminar",
+      "aliases": ["charminar", "old city", "laad bazaar", "madina"],
+      "latitude": 17.3616,
+      "longitude": 78.4747,
+      "zone": "South Zone",
+      "flood_risk": "medium",
+      "proximity_to_water": "Near Musi river"
+    },
+    "banjara hills": {
+      "name": "Banjara Hills",
+      "aliases": ["banjara hills", "road no 1 banjara", "road no 12 banjara"],
+      "latitude": 17.4156,
+      "longitude": 78.4350,
+      "zone": "Khairatabad Zone",
+      "flood_risk": "low",
+      "proximity_to_water": "Hilly terrain"
+    },
+    "jubilee hills": {
+      "name": "Jubilee Hills",
+      "aliases": ["jubilee hills", "road no 36 jubilee", "road no 45 jubilee"],
+      "latitude": 17.4319,
+      "longitude": 78.4073,
+      "zone": "Khairatabad Zone",
+      "flood_risk": "low",
+      "proximity_to_water": "Hilly terrain"
+    },
+    "hitec city": {
+      "name": "HITEC City",
+      "aliases": ["hitec city", "cyber towers", "madhapur", "mindspace"],
+      "latitude": 17.4474,
+      "longitude": 78.3762,
+      "zone": "Serilingampally Zone",
+      "flood_risk": "medium",
+      "proximity_to_water": "Durgam Cheruvu overflow route"
+    },
+    "gachibowli": {
+      "name": "Gachibowli",
+      "aliases": ["gachibowli", "gachibowli flyover", "financial district"],
+      "latitude": 17.4401,
+      "longitude": 78.3489,
+      "zone": "Serilingampally Zone",
+      "flood_risk": "medium",
+      "proximity_to_water": "Local water channels"
+    },
+    "kukatpally": {
+      "name": "Kukatpally",
+      "aliases": ["kukatpally", "kphb", "kukatpally y junction"],
+      "latitude": 17.4947,
+      "longitude": 78.3996,
+      "zone": "Kukatpally Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "IDL lake catchment"
+    },
+    "ameerpet": {
+      "name": "Ameerpet",
+      "aliases": ["ameerpet", "ameerpet metro", "sarathi studios"],
+      "latitude": 17.4375,
+      "longitude": 78.4482,
+      "zone": "Khairatabad Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "Urban waterlogging hotspot"
+    },
+    "secunderabad": {
+      "name": "Secunderabad",
+      "aliases": ["secunderabad", "secunderabad station", "paradise circle", "patny"],
+      "latitude": 17.4399,
+      "longitude": 78.4983,
+      "zone": "Secunderabad Zone",
+      "flood_risk": "medium",
+      "proximity_to_water": "Hussain Sagar north"
+    },
+    "dilsukhnagar": {
+      "name": "Dilsukhnagar",
+      "aliases": ["dilsukhnagar", "chaitanyapuri", "malakpet", "kothapet"],
+      "latitude": 17.3688,
+      "longitude": 78.5247,
+      "zone": "LB Nagar Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "Saroornagar lake feeder"
+    },
+    "khairatabad": {
+      "name": "Khairatabad",
+      "aliases": ["khairatabad", "khairatabad flyover", "lakdikapul"],
+      "latitude": 17.4116,
+      "longitude": 78.4608,
+      "zone": "Khairatabad Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "Hussain Sagar outlet"
+    },
+    "mehdipatnam": {
+      "name": "Mehdipatnam",
+      "aliases": ["mehdipatnam", "mehdipatnam depot", "pvnr expressway pillar 50"],
+      "latitude": 17.3916,
+      "longitude": 78.4420,
+      "zone": "Charminar Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "Low-lying basin"
+    },
+    "alwal": {
+      "name": "Alwal",
+      "aliases": ["alwal", "old alwal", "alwal lake"],
+      "latitude": 17.5028,
+      "longitude": 78.5113,
+      "zone": "Alwal Zone",
+      "flood_risk": "high",
+      "proximity_to_water": "Alwal lake bund"
+    },
+    "toli chowki": {
+      "name": "Tolichowki",
+      "aliases": ["toli chowki", "tolichowki flyover", "nadeem colony"],
+      "latitude": 17.3980,
+      "longitude": 78.4110,
+      "zone": "Khairatabad Zone",
+      "flood_risk": "critical",
+      "proximity_to_water": "Shah Hatim lake backwaters"
+    }
+  }
+}
+

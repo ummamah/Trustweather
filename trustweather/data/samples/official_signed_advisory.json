@@ -1,0 +1,18 @@
+{
+  "broadcast_id": "OFFICIAL_GHMC_BULLETIN_409",
+  "sender_id": "GHMC_DISASTER",
+  "claimed_authority": "GHMC_DISASTER",
+  "timestamp": "2026-11-03T05:40:00Z",
+  "claim_text": "GHMC Disaster Response: Musi River gates are operating normally under controlled discharge. Residents near Moosarambagh low bridge requested to avoid causeway. No city-wide evacuation has been ordered.",
+  "has_video": false,
+  "audio_filename": "official_announcement_real.wav",
+  "digital_signature_hex": "c1f710e82c5d18d45ec1f0579e2a7815cf1a92e105e9bdc641829e504a72d3f6",
+  "metadata": {
+    "software": "GHMC Disaster Emergency Broadcast Terminal v2.1",
+    "device_model": "Emergency Server GHMC-HQ",
+    "created_timestamp_mismatch": false,
+    "gps_coordinates_present": true
+  },
+  "is_simulated": true,
+  "intended_ground_truth": "AUTHENTIC"
+}

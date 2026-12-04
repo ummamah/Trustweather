@@ -1,0 +1,720 @@
+{
+  "total_reports": 42,
+  "is_simulated": true,
+  "reports": [
+    {
+      "report_id": "CIT_HYD_FL_001",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1001",
+      "timestamp": "2026-11-03T05:31:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37382,
+        "longitude": 78.52378
+      },
+      "text": "Musi river overflowing near Chaderghat bridge. Cars getting stuck in flood water. (Report #1)",
+      "has_media": true,
+      "media_ref": "flood_frame_1.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_002",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1002",
+      "timestamp": "2026-11-03T05:32:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37436,
+        "longitude": 78.51746
+      },
+      "text": "Severe waterlogging at Moosarambagh bridge, water up to knee level. Avoid this route! (Report #2)",
+      "has_media": true,
+      "media_ref": "flood_frame_2.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_003",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1003",
+      "timestamp": "2026-11-03T05:33:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38095,
+        "longitude": 78.52596
+      },
+      "text": "Emergency: Storm drain overflowing, 3 feet of water on the main road in Moosarambagh. (Report #3)",
+      "has_media": true,
+      "media_ref": "flood_frame_3.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_004",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1004",
+      "timestamp": "2026-11-03T05:34:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38,
+        "longitude": 78.51939
+      },
+      "text": "Flooding on Moosarambagh road, vehicles stranded, please send rescue boat or DRF team. (Report #4)",
+      "has_media": true,
+      "media_ref": "flood_frame_4.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_005",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1005",
+      "timestamp": "2026-11-03T05:35:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37721,
+        "longitude": 78.51379
+      },
+      "text": "Heavy inundation near Musi river basin, water entered residential basements. (Report #5)",
+      "has_media": true,
+      "media_ref": "flood_frame_5.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_006",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1006",
+      "timestamp": "2026-11-03T05:36:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38695,
+        "longitude": 78.5182
+      },
+      "text": "Traffic halted at Moosarambagh causeway, Musi water rushing over the bridge railing. (Report #6)",
+      "has_media": true,
+      "media_ref": "flood_frame_6.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_007",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1007",
+      "timestamp": "2026-11-03T05:37:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.3828,
+        "longitude": 78.51316
+      },
+      "text": "Waterlogging worsening at Malakpet-Moosarambagh junction. Completely blocked. (Report #7)",
+      "has_media": true,
+      "media_ref": "flood_frame_7.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_008",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1008",
+      "timestamp": "2026-11-03T05:38:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37755,
+        "longitude": 78.50987
+      },
+      "text": "Flash flood warning: Musi river discharge increased, Moosarambagh bridge closed. (Report #8)",
+      "has_media": true,
+      "media_ref": "flood_frame_8.jpg",
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_009",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1009",
+      "timestamp": "2026-11-03T05:39:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38818,
+        "longitude": 78.50922
+      },
+      "text": "Cars submerged near Moosarambagh old bridge, people climbing on roofs. (Report #9)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_010",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1010",
+      "timestamp": "2026-11-03T05:40:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38211,
+        "longitude": 78.5071
+      },
+      "text": "Water level rising dangerously near Moosarambagh causeway! Road completely submerged. (Report #10)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_011",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1011",
+      "timestamp": "2026-11-03T05:41:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37598,
+        "longitude": 78.50704
+      },
+      "text": "Musi river overflowing near Chaderghat bridge. Cars getting stuck in flood water. (Report #11)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_012",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1012",
+      "timestamp": "2026-11-03T05:42:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38504,
+        "longitude": 78.50152
+      },
+      "text": "Severe waterlogging at Moosarambagh bridge, water up to knee level. Avoid this route! (Report #12)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_013",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1013",
+      "timestamp": "2026-11-03T05:43:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37884,
+        "longitude": 78.50285
+      },
+      "text": "Emergency: Storm drain overflowing, 3 feet of water on the main road in Moosarambagh. (Report #13)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_014",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1014",
+      "timestamp": "2026-11-03T05:44:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.38504,
+        "longitude": 78.49406
+      },
+      "text": "Flooding on Moosarambagh road, vehicles stranded, please send rescue boat or DRF team. (Report #14)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_015",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1015",
+      "timestamp": "2026-11-03T05:45:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37904,
+        "longitude": 78.4969
+      },
+      "text": "Heavy inundation near Musi river basin, water entered residential basements. (Report #15)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_016",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1016",
+      "timestamp": "2026-11-03T05:46:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.3745,
+        "longitude": 78.50121
+      },
+      "text": "Traffic halted at Moosarambagh causeway, Musi water rushing over the bridge railing. (Report #16)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_017",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1017",
+      "timestamp": "2026-11-03T05:47:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37586,
+        "longitude": 78.4906
+      },
+      "text": "Waterlogging worsening at Malakpet-Moosarambagh junction. Completely blocked. (Report #17)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_018",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1018",
+      "timestamp": "2026-11-03T05:48:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37226,
+        "longitude": 78.49605
+      },
+      "text": "Flash flood warning: Musi river discharge increased, Moosarambagh bridge closed. (Report #18)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_019",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1019",
+      "timestamp": "2026-11-03T05:49:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.37065,
+        "longitude": 78.50202
+      },
+      "text": "Cars submerged near Moosarambagh old bridge, people climbing on roofs. (Report #19)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_020",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1020",
+      "timestamp": "2026-11-03T05:50:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36692,
+        "longitude": 78.49205
+      },
+      "text": "Water level rising dangerously near Moosarambagh causeway! Road completely submerged. (Report #20)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_021",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1021",
+      "timestamp": "2026-11-03T05:51:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36667,
+        "longitude": 78.49848
+      },
+      "text": "Musi river overflowing near Chaderghat bridge. Cars getting stuck in flood water. (Report #21)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_022",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1022",
+      "timestamp": "2026-11-03T05:52:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.3684,
+        "longitude": 78.50436
+      },
+      "text": "Severe waterlogging at Moosarambagh bridge, water up to knee level. Avoid this route! (Report #22)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_023",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1023",
+      "timestamp": "2026-11-03T05:53:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36047,
+        "longitude": 78.49731
+      },
+      "text": "Emergency: Storm drain overflowing, 3 feet of water on the main road in Moosarambagh. (Report #23)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_024",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1024",
+      "timestamp": "2026-11-03T05:54:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36356,
+        "longitude": 78.50285
+      },
+      "text": "Flooding on Moosarambagh road, vehicles stranded, please send rescue boat or DRF team. (Report #24)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_025",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1025",
+      "timestamp": "2026-11-03T05:30:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.35334,
+        "longitude": 78.4995
+      },
+      "text": "Heavy inundation near Musi river basin, water entered residential basements. (Report #25)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_026",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1026",
+      "timestamp": "2026-11-03T05:31:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.35781,
+        "longitude": 78.5044
+      },
+      "text": "Traffic halted at Moosarambagh causeway, Musi water rushing over the bridge railing. (Report #26)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_027",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1027",
+      "timestamp": "2026-11-03T05:32:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36326,
+        "longitude": 78.50748
+      },
+      "text": "Waterlogging worsening at Malakpet-Moosarambagh junction. Completely blocked. (Report #27)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_028",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1028",
+      "timestamp": "2026-11-03T05:33:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.35272,
+        "longitude": 78.50929
+      },
+      "text": "Flash flood warning: Musi river discharge increased, Moosarambagh bridge closed. (Report #28)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_029",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1029",
+      "timestamp": "2026-11-03T05:34:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.35898,
+        "longitude": 78.51113
+      },
+      "text": "Cars submerged near Moosarambagh old bridge, people climbing on roofs. (Report #29)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_030",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1030",
+      "timestamp": "2026-11-03T05:35:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36517,
+        "longitude": 78.51092
+      },
+      "text": "Water level rising dangerously near Moosarambagh causeway! Road completely submerged. (Report #30)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_031",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1031",
+      "timestamp": "2026-11-03T05:36:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.35672,
+        "longitude": 78.51741
+      },
+      "text": "Musi river overflowing near Chaderghat bridge. Cars getting stuck in flood water. (Report #31)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_032",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1032",
+      "timestamp": "2026-11-03T05:37:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36294,
+        "longitude": 78.51577
+      },
+      "text": "Severe waterlogging at Moosarambagh bridge, water up to knee level. Avoid this route! (Report #32)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_033",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1033",
+      "timestamp": "2026-11-03T05:38:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36806,
+        "longitude": 78.51239
+      },
+      "text": "Emergency: Storm drain overflowing, 3 feet of water on the main road in Moosarambagh. (Report #33)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_034",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1034",
+      "timestamp": "2026-11-03T05:39:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36364,
+        "longitude": 78.52203
+      },
+      "text": "Flooding on Moosarambagh road, vehicles stranded, please send rescue boat or DRF team. (Report #34)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_035",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1035",
+      "timestamp": "2026-11-03T05:40:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36804,
+        "longitude": 78.51746
+      },
+      "text": "Heavy inundation near Musi river basin, water entered residential basements. (Report #35)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_036",
+      "source_type": "citizen_app",
+      "username": "hyd_citizen_1036",
+      "timestamp": "2026-11-03T05:41:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.36782,
+        "longitude": 78.52821
+      },
+      "text": "Traffic halted at Moosarambagh causeway, Musi water rushing over the bridge railing. (Report #36)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_HYD_FL_037",
+      "source_type": "social_post",
+      "username": "hyd_citizen_1037",
+      "timestamp": "2026-11-03T05:42:00Z",
+      "locality": "Moosarambagh",
+      "coordinates": {
+        "latitude": 17.3712,
+        "longitude": 78.5225
+      },
+      "text": "Waterlogging worsening at Malakpet-Moosarambagh junction. Completely blocked. (Report #37)",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_CTRL_01",
+      "source_type": "social_post",
+      "username": "user_cit_ctrl_01",
+      "timestamp": "2026-11-03T05:45:00Z",
+      "locality": "Banjara Hills",
+      "coordinates": {
+        "latitude": 17.4156,
+        "longitude": 78.435
+      },
+      "text": "Heavy rain on Road No 12 Banjara Hills, but water is draining steadily.",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "cyclone",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_CTRL_02",
+      "source_type": "social_post",
+      "username": "user_cit_ctrl_02",
+      "timestamp": "2026-11-03T05:45:00Z",
+      "locality": "Begumpet",
+      "coordinates": {
+        "latitude": 17.4447,
+        "longitude": 78.4664
+      },
+      "text": "Puddle forming under Begumpet flyover, traffic slow but moving.",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "flood",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_CTRL_03",
+      "source_type": "social_post",
+      "username": "user_cit_ctrl_03",
+      "timestamp": "2026-11-03T05:45:00Z",
+      "locality": "Charminar",
+      "coordinates": {
+        "latitude": 17.3616,
+        "longitude": 78.4747
+      },
+      "text": "Continuous drizzle around Charminar market. No inundation so far.",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "other",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_CTRL_04",
+      "source_type": "social_post",
+      "username": "user_cit_ctrl_04",
+      "timestamp": "2026-11-03T05:45:00Z",
+      "locality": "HITEC City",
+      "coordinates": {
+        "latitude": 17.4474,
+        "longitude": 78.3762
+      },
+      "text": "Gusty winds near Cyber Towers, tree branch fell on side walk.",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "cyclone",
+      "verified_sender": false,
+      "is_simulated": true
+    },
+    {
+      "report_id": "CIT_CTRL_05",
+      "source_type": "social_post",
+      "username": "user_cit_ctrl_05",
+      "timestamp": "2026-11-03T05:45:00Z",
+      "locality": "Secunderabad",
+      "coordinates": {
+        "latitude": 17.4399,
+        "longitude": 78.4983
+      },
+      "text": "Train running normally from Secunderabad station despite heavy rain.",
+      "has_media": false,
+      "media_ref": null,
+      "event_type": "non_disaster",
+      "verified_sender": false,
+      "is_simulated": true
+    }
+  ]
+}

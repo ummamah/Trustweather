@@ -1,0 +1,58 @@
+{
+  "_notice": "SIMULATED AUTHORITY REGISTRY FOR TRUSTWEATHER AI RESEARCH AND DEMONSTRATION",
+  "simulation": true,
+  "last_updated": "2026-11-03T00:00:00Z",
+  "authorities": {
+    "NDMA_INDIA": {
+      "authority_id": "NDMA_INDIA",
+      "name": "National Disaster Management Authority of India",
+      "official_domain": "ndma.gov.in",
+      "official_handles": ["@ndmaindia", "ndma_official"],
+      "verified_status": true,
+      "trust_tier": "national_apex",
+      "ed25519_public_key_hex": "4a72d3f66c1f10e82c5d18d45ec1f0579e2a7815cf1a92e105e9bdc641829e50",
+      "is_simulated": true
+    },
+    "IMD_WEATHER": {
+      "authority_id": "IMD_WEATHER",
+      "name": "India Meteorological Department",
+      "official_domain": "mausam.imd.gov.in",
+      "official_handles": ["@Indiametdept", "imd_weather"],
+      "verified_status": true,
+      "trust_tier": "meteorological_apex",
+      "ed25519_public_key_hex": "b3e0423086307137b7fa089222c53444ae27ff8ff1a774775d79313cb90a4be3",
+      "is_simulated": true
+    },
+    "GHMC_DISASTER": {
+      "authority_id": "GHMC_DISASTER",
+      "name": "Greater Hyderabad Municipal Corporation Disaster Management (DRF)",
+      "official_domain": "ghmc.gov.in",
+      "official_handles": ["@GHMCOnline", "@CommissionrGHMC", "@EVAGHMC"],
+      "verified_status": true,
+      "trust_tier": "municipal_responder",
+      "ed25519_public_key_hex": "c1f710e82c5d18d45ec1f0579e2a7815cf1a92e105e9bdc641829e504a72d3f6",
+      "is_simulated": true
+    },
+    "TSDMA_TELANGANA": {
+      "authority_id": "TSDMA_TELANGANA",
+      "name": "Telangana State Disaster Management Authority",
+      "official_domain": "tsdma.telangana.gov.in",
+      "official_handles": ["@TSDMA_Hyd"],
+      "verified_status": true,
+      "trust_tier": "state_apex",
+      "ed25519_public_key_hex": "d8916307137b7fa089222c53444ae27ff8ff1a774775d79313cb90a4be3b3e04",
+      "is_simulated": true
+    },
+    "HYD_POLICE": {
+      "authority_id": "HYD_POLICE",
+      "name": "Hyderabad City Police Commissionerate",
+      "official_domain": "hyderabadpolice.gov.in",
+      "official_handles": ["@hydcitypolice", "@CPHydCity"],
+      "verified_status": true,
+      "trust_tier": "law_enforcement",
+      "ed25519_public_key_hex": "e9bdc641829e504a72d3f66c1f10e82c5d18d45ec1f0579e2a7815cf1a92e105",
+      "is_simulated": true
+    }
+  }
+}
+

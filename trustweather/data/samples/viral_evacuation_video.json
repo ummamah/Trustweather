@@ -1,0 +1,19 @@
+{
+  "broadcast_id": "VIRAL_CLAIM_EVAC_HYD_2026",
+  "sender_id": "Unknown_WhatsApp_Forward",
+  "claimed_authority": "District Collector Hyderabad",
+  "timestamp": "2026-11-03T05:50:00Z",
+  "claim_text": "URGENT OFFICIAL ALERT: Immediate evacuation of the entire city of Hyderabad. All dams have collapsed. Move to high ground immediately!",
+  "has_video": true,
+  "video_filename": "collector_evacuate_deepfake.mp4",
+  "audio_filename": "evacuate_city_fake.wav",
+  "digital_signature_hex": null,
+  "metadata": {
+    "software": "Adobe Premiere Pro 2024 / DeepFaceLab",
+    "device_model": "Unknown Virtual Device",
+    "created_timestamp_mismatch": true,
+    "gps_coordinates_present": false
+  },
+  "is_simulated": true,
+  "intended_ground_truth": "FAKE"
+}

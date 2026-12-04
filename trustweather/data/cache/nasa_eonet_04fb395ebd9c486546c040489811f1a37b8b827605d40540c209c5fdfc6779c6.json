@@ -1,0 +1,42 @@
+{
+  "_cached_at": 1796393358.1161404,
+  "payload": {
+    "source": "NASA EONET (Cached Disaster Snapshot)",
+    "status": "cached_benchmark",
+    "is_simulated": true,
+    "total_events": 2,
+    "events": [
+      {
+        "id": "EONET_2026_CYC_01",
+        "title": "Severe Cyclonic Storm - Bay of Bengal / Telangana Inundation",
+        "categories": [
+          "Severe Storms",
+          "Floods"
+        ],
+        "coordinates": {
+          "latitude": 17.385,
+          "longitude": 78.4867
+        },
+        "sources": [
+          "https://eonet.gsfc.nasa.gov/sample/cyclone"
+        ],
+        "date": "2026-11-03T04:00:00Z"
+      },
+      {
+        "id": "EONET_2026_FL_02",
+        "title": "Musi River Basin Flash Flood Advisory",
+        "categories": [
+          "Floods"
+        ],
+        "coordinates": {
+          "latitude": 17.3712,
+          "longitude": 78.5085
+        },
+        "sources": [
+          "https://eonet.gsfc.nasa.gov/sample/flood"
+        ],
+        "date": "2026-11-03T05:30:00Z"
+      }
+    ]
+  }
+}

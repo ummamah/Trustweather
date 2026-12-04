@@ -1,0 +1,10 @@
+{
+  "model_name": "LightweightDeepfakeCNN",
+  "dataset": "Synthetic DeepFaceLab / CIFAKE Artifact Benchmark",
+  "accuracy": 0.5,
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1_score": 0.6667,
+  "roc_auc": 1.0,
+  "epochs": 15
+}

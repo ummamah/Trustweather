@@ -1,0 +1,22 @@
+{
+  "_cached_at": 1796393358.1406484,
+  "payload": {
+    "source": "ReliefWeb (Snapshot Cache)",
+    "status": "cached_benchmark",
+    "count": 2,
+    "reports": [
+      {
+        "id": "RW_2026_01",
+        "title": "Telangana State Monsoon Preparedness and Flash Flood Alert",
+        "url": "https://reliefweb.int/sample/telangana-flood",
+        "date": "2026-11-03T02:00:00Z"
+      },
+      {
+        "id": "RW_2026_02",
+        "title": "IMD Issues Red Alert for Coastal AP and Telangana Districts",
+        "url": "https://reliefweb.int/sample/imd-red-alert",
+        "date": "2026-11-03T04:30:00Z"
+      }
+    ]
+  }
+}

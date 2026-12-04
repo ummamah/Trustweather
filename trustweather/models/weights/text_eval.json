@@ -1,0 +1,19 @@
+{
+  "model_name": "TF-IDF + LogisticRegression Disaster Classifier",
+  "dataset": "HumAID / CrisisNLP / Benchmark Disaster Corpus",
+  "classes": [
+    "cloudburst",
+    "cyclone",
+    "flood",
+    "heatwave",
+    "landslide",
+    "non_disaster",
+    "other"
+  ],
+  "test_samples": 26,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "roc_auc": 1.0
+}
