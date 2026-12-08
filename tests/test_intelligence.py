@@ -2,6 +2,8 @@
 import json
 import pytest
 from pathlib import Path
+import shutil
+from PIL import ExifTags, Image, TiffImagePlugin
 from trustweather.config import settings
 from trustweather.intelligence.text_classifier import DisasterTextClassifier
 from trustweather.intelligence.visual_classifier import FloodVisualClassifier
@@ -26,23 +28,18 @@ def test_nlp_text_classifier():
     assert res3["event_type"] == "non_disaster"
     assert res3["is_disaster"] is False
 
-def test_flood_visual_classifier():
-    """Verify image classifier differentiates flood vs dry frames."""
+def test_flood_visual_classifier_does_not_use_filenames(tmp_path):
     classifier = FloodVisualClassifier()
     img_dir = settings.SAMPLES_DIR / "images"
-    
     flood_img = img_dir / "flood_frame_1.jpg"
-    dry_img = img_dir / "dry_frame_1.jpg"
-
     if flood_img.exists():
-        res_flood = classifier.classify_image(flood_img)
-        assert res_flood["is_flood"] is True
-        assert res_flood["flood_probability"] >= 0.70
-
-    if dry_img.exists():
-        res_dry = classifier.classify_image(dry_img)
-        assert res_dry["is_flood"] is False
-        assert res_dry["flood_probability"] <= 0.30
+        renamed = tmp_path / "ordinary_photo.jpg"
+        shutil.copyfile(flood_img, renamed)
+        original_result = classifier.classify_image(flood_img)
+        renamed_result = classifier.classify_image(renamed)
+        assert original_result["analysis_status"] == "experimental"
+        assert original_result["flood_probability"] == renamed_result["flood_probability"]
+        assert "not suitable" in original_result["explanation"]
 
 def test_deduplication_engine():
     """Verify text similarity and deduplication collapsing."""
@@ -68,6 +65,27 @@ def test_hyderabad_geolocator():
     assert 17.30 <= res["latitude"] <= 17.45
     assert 78.45 <= res["longitude"] <= 78.55
     assert res["flood_risk"] == "critical"
+
+def test_exif_gps_coordinates_are_parsed_and_missing_gps_stays_missing(tmp_path):
+    geolocator = HyderabadGeolocator()
+    image_path = tmp_path / "with_gps.jpg"
+    exif = Image.Exif()
+    rational = TiffImagePlugin.IFDRational
+    exif[ExifTags.IFD.GPSInfo] = {
+        1: "S",
+        2: (rational(17, 1), rational(23, 1), rational(30, 1)),
+        3: "E",
+        4: (rational(78, 1), rational(29, 1), rational(15, 1)),
+    }
+    Image.new("RGB", (8, 8)).save(image_path, exif=exif)
+    coordinates = geolocator.extract_from_exif(image_path)
+    assert coordinates["latitude"] == pytest.approx(-17.3916667)
+    assert coordinates["longitude"] == pytest.approx(78.4875)
+
+    unresolved = geolocator.resolve_location(text="No Hyderabad locality or coordinates.")
+    assert unresolved["latitude"] is None
+    assert unresolved["longitude"] is None
+    assert unresolved["resolution_method"] == "unresolved"
 
 def test_spatiotemporal_clustering():
     """Verify DBSCAN clusters the 37 reports within 4 km of Moosarambagh."""
@@ -108,8 +126,9 @@ def test_disaster_intelligence_engine_end_to_end():
     assert len(result["incidents"]) >= 1
 
     primary_incident = result["incidents"][0]
-    assert primary_incident["threat_level"] == "Critical"
-    assert primary_incident["confidence_pct"] >= 90.0
+    assert primary_incident["threat_level"] == "Unverified"
+    assert primary_incident["confidence_pct"] is None
+    assert primary_incident["status"] == "simulated"
     assert primary_incident["report_count"] >= 30
     assert primary_incident["media_evidence_count"] >= 5
 

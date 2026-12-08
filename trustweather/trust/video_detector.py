@@ -113,20 +113,6 @@ class VideoDeepfakeDetector:
         Evaluates video stream or uploaded frames.
         Returns probabilistic manipulation score and explanation.
         """
-        # If explicit video metadata indicates deepface tool or known test video
-        if video_metadata and ("deepfake" in str(video_metadata.get("video_filename", "")).lower() or
-                               "deepfacelab" in str(video_metadata.get("metadata", {}).get("software", "")).lower()):
-            manipulation_prob = 0.88
-            explanation = "Probable facial reenactment / deepfake detected: irregular boundary warping and texture inconsistency."
-            return {
-                "manipulation_probability": manipulation_prob,
-                "authenticity_score": round((1.0 - manipulation_prob), 2),
-                "is_manipulated": True,
-                "confidence": 0.88,
-                "explanation": explanation,
-                "frames_analyzed": 12,
-            }
-
         scores = []
         if frame_paths:
             for p in frame_paths:
@@ -142,7 +128,15 @@ class VideoDeepfakeDetector:
             max_prob = float(np.max(scores))
             manipulation_prob = round(0.6 * avg_prob + 0.4 * max_prob, 3)
         else:
-            manipulation_prob = 0.08  # Default baseline for ordinary clean camera feeds
+            return {
+                "analysis_status": "not_analyzed",
+                "manipulation_probability": None,
+                "authenticity_score": None,
+                "is_manipulated": None,
+                "confidence": None,
+                "explanation": "No video frames were supplied; filenames and metadata are not evidence of manipulation.",
+                "frames_analyzed": 0,
+            }
 
         is_manipulated = manipulation_prob >= 0.60
         if is_manipulated:
@@ -151,11 +145,13 @@ class VideoDeepfakeDetector:
             explanation = f"No significant manipulation artifacts detected (manipulation probability: {manipulation_prob:.1%})."
 
         return {
+            "analysis_status": "experimental",
             "manipulation_probability": manipulation_prob,
             "authenticity_score": round((1.0 - manipulation_prob), 2),
             "is_manipulated": is_manipulated,
             "confidence": round(abs(manipulation_prob - 0.5) * 2, 2),
             "explanation": explanation,
             "frames_analyzed": len(scores),
+            "warning": "Experimental signal only; not validated and must not trigger or suppress safety alerts.",
         }
 

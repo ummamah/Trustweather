@@ -60,11 +60,10 @@ def test_firewall_quarantines_fake_evacuation_video():
     
     card = res["rumor_card"]
     assert "evacuation" in card["viral_claim"].lower() or "evacuate" in card["viral_claim"].lower()
-    assert card["verification_status"] == VerificationStatus.DEBUNKED_FAKE.value
-    assert "No city-wide evacuation" in card["reality_statement"]
+    assert card["verification_status"] == VerificationStatus.UNVERIFIED.value
+    assert card["source_url"] is None
 
-def test_firewall_releases_genuine_official_broadcast():
-    """Verify firewall releases genuine signed advisory when authenticity >= 95%."""
+def test_firewall_holds_signed_broadcast_without_current_authoritative_source():
     genuine_file = settings.SAMPLES_DIR / "official_signed_advisory.json"
     with open(genuine_file, "r", encoding="utf-8") as f:
         genuine_payload = json.load(f)
@@ -78,9 +77,9 @@ def test_firewall_releases_genuine_official_broadcast():
     firewall.trust_engine.authority_registry._registry_data["authorities"]["GHMC_DISASTER"]["ed25519_public_key_hex"] = pub
 
     res = firewall.process_message(genuine_payload)
-    assert res["is_released"] is True
-    assert res["firewall_status"] == "RELEASED_TO_PUBLIC"
-    assert res["authenticity_score"] >= 90.0
+    assert res["is_released"] is False
+    assert res["firewall_status"] == "QUARANTINED_FOR_REVIEW"
+    assert res["authenticity_score"] is None
 
 def test_unified_emergency_feed_synthesis():
     """Verify synthesis of physical incidents alongside information threats."""
@@ -116,8 +115,9 @@ def test_unified_emergency_feed_synthesis():
     assert len(feed["rumor_reality_cards"]) == 1
 
     phys = feed["physical_incidents"][0]
-    assert phys["threat_level"] == ThreatLevel.CRITICAL.value
-    assert phys["confidence_pct"] >= 94.0
+    assert phys["threat_level"] == ThreatLevel.UNVERIFIED.value
+    assert phys["confidence_pct"] is None
+    assert phys["verification_status"] == "unverified"
 
     threat = feed["information_threats"][0]
     assert threat["firewall_status"] == "QUARANTINED_FOR_REVIEW"

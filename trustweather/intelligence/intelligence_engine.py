@@ -45,7 +45,11 @@ class DisasterIntelligenceEngine:
                 text=text,
                 provided_coords=coords,
             )
-            item["coordinates"] = {"latitude": geo_res["latitude"], "longitude": geo_res["longitude"]}
+            item["coordinates"] = (
+                {"latitude": geo_res["latitude"], "longitude": geo_res["longitude"]}
+                if geo_res["latitude"] is not None and geo_res["longitude"] is not None
+                else None
+            )
             item["locality"] = geo_res["locality"]
             item["flood_risk"] = geo_res["flood_risk"]
 
@@ -82,52 +86,19 @@ class DisasterIntelligenceEngine:
         """
         report_count = cluster["report_count"]
         media_count = cluster["media_evidence_count"]
-
-        # 1. Volume Score (asymptote towards 1.0; 30+ reports -> ~0.95)
-        volume_score = min(1.0, 0.40 + 0.02 * report_count)
-
-        # 2. Visual Confirmation Score
-        visual_score = 0.95 if media_count >= 5 else (0.75 if media_count > 0 else 0.50)
-
-        # 3. Meteorological Sensor Corroboration
-        precip = 0.0
-        if weather_telemetry:
-            precip = float(weather_telemetry.get("current", {}).get("precipitation_mm", 0.0))
-        
-        if precip >= 75.0:  # Heavy rainfall confirms inundation
-            weather_score = 0.98
-            weather_desc = f"Strong meteorological corroboration: extreme precipitation ({precip:.1f} mm/hr) recorded."
-        elif precip >= 25.0:
-            weather_score = 0.80
-            weather_desc = f"Moderate meteorological agreement: rainfall ({precip:.1f} mm/hr) recorded."
-        else:
-            weather_score = 0.45
-            weather_desc = "Low meteorological agreement: clear or minimal precipitation recorded."
-
-        # Composite ground truth confidence
-        confidence = 0.45 * volume_score + 0.30 * weather_score + 0.25 * visual_score
-        confidence_pct = round(confidence * 100.0, 1)
-
-        # Threat Level
-        if confidence_pct >= 90.0 and (report_count >= 20 or precip >= 75.0):
-            threat_level = "Critical"
-        elif confidence_pct >= 75.0:
-            threat_level = "High"
-        elif confidence_pct >= 50.0:
-            threat_level = "Medium"
-        else:
-            threat_level = "Low"
-
+        is_simulated = any(report.get("is_simulated") for report in cluster.get("reports", []))
         return {
             "incident_id": cluster["cluster_id"],
             "event_type": cluster["dominant_event_type"],
-            "threat_level": threat_level,
-            "confidence_pct": confidence_pct,
+            "threat_level": "Unverified",
+            "confidence_pct": None,
             "locality": cluster["locality"],
             "centroid": cluster["centroid"],
             "report_count": report_count,
             "media_evidence_count": media_count,
-            "weather_corroboration": weather_desc,
-            "status": "ACTIVE_VERIFIED",
+            "weather_corroboration": "No authoritative corroboration linked.",
+            "status": "simulated" if is_simulated else "unverified",
+            "verification_status": "simulation" if is_simulated else "unverified",
+            "confidence_basis": "No validated incident-verification model is configured.",
         }
 

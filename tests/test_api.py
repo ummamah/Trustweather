@@ -1,145 +1,191 @@
-"""API integration tests for all API route handlers and endpoints.
-Directly tests endpoint logic and payload handling without triggering
-external event-loop thread blocking in the Windows sandbox.
-"""
+"""API tests for honest source status, explicit demo mode, and safe trust results."""
 import json
-import pytest
-from trustweather.api.main import app, root, health_check
-from trustweather.api.routes_trust import (
-    evaluate_broadcast,
-    generate_keypair,
-    sign_message,
-    verify_signature,
-    lookup_authority,
-    BroadcastPayload,
-)
-from trustweather.api.routes_intel import (
-    get_weather,
-    get_citizen_reports,
-    analyze_reports,
-)
+
+from fastapi import HTTPException
+
+from trustweather.api.main import app, health_check, root
+from trustweather.api import routes_fusion, routes_intel
 from trustweather.api.routes_fusion import (
     check_broadcast,
     get_unified_feed,
     run_cyclone_scenario,
 )
+from trustweather.api.routes_intel import analyze_reports, get_citizen_reports, get_weather
+from trustweather.api.routes_trust import (
+    BroadcastPayload,
+    evaluate_broadcast,
+    generate_keypair,
+    lookup_authority,
+    sign_message,
+    verify_signature,
+)
 from trustweather.config import settings
+from trustweather.fusion.schemas import VerificationStatus
+
+
+def _sample(name):
+    with (settings.SAMPLES_DIR / name).open("r", encoding="utf-8") as sample_file:
+        return json.load(sample_file)
 
 
 def test_app_metadata_and_routes():
-    """FastAPI app instance should have title, routes, and metadata configured."""
-    assert app.title == "TrustWeather AI API"
-    assert app.version == "1.0.0"
-
-    route_paths = [getattr(r, "path", "") for r in app.routes]
-    assert "/" in route_paths
-    assert "/health" in route_paths
+    assert app.title == "TrustWeather Public Information API"
+    assert app.version == settings.APP_VERSION
+    paths = app.openapi()["paths"]
+    assert "/reports" in paths
+    assert "/fusion/feed" in paths
 
 
-def test_health_and_root_endpoints():
-    """API root and health check should return expected status and metadata."""
-    r_root = root()
-    assert r_root["platform"] == "TrustWeather AI"
-    assert "Hyderabad" in r_root["target_city"]
-    assert "/trust" in str(r_root["modules"])
-
-    r_health = health_check()
-    assert r_health["status"] == "healthy"
+def test_health_and_root_use_configured_city():
+    assert root()["status"] == "available"
+    assert settings.TARGET_CITY_NAME in root()["target_city"]
+    assert health_check()["status"] == "healthy"
 
 
-def test_trust_evaluate_fake_broadcast():
-    """Trust evaluation route should classify viral evacuation fake message as FAKE."""
-    fake_file = settings.SAMPLES_DIR / "viral_evacuation_video.json"
-    with open(fake_file, "r", encoding="utf-8") as f:
-        payload_dict = json.load(f)
-
-    payload = BroadcastPayload(**payload_dict)
-    data = evaluate_broadcast(payload)
-
-    assert data["authenticity_score"] < 50.0
-    assert data["classification"] == "FAKE"
-    assert data["meets_firewall_threshold"] is False
+def test_trust_evaluation_never_turns_filename_into_a_verdict():
+    payload = BroadcastPayload(**_sample("viral_evacuation_video.json"))
+    report = evaluate_broadcast(payload)
+    assert report["authenticity_score"] is None
+    assert report["classification"] == "UNVERIFIED"
+    assert report["meets_firewall_threshold"] is False
+    assert report["detailed_checks"]["video"]["analysis_status"] == "not_analyzed"
+    assert report["detailed_checks"]["audio"]["analysis_status"] == "not_analyzed"
 
 
-def test_trust_keypair_generation_and_verification():
-    """Keypair and signature endpoints should generate and verify valid Ed25519 signatures."""
+def test_demo_signing_tools_are_debug_gated(monkeypatch):
+    monkeypatch.setattr(settings, "DEBUG", False)
+    try:
+        generate_keypair()
+    except HTTPException as exc:
+        assert exc.status_code == 404
+    else:
+        raise AssertionError("Private signing keys must not be exposed outside DEBUG mode.")
+
+    monkeypatch.setattr(settings, "DEBUG", True)
     keys = generate_keypair()
-    priv = keys["private_key_hex"]
-    pub = keys["public_key_hex"]
-    assert len(priv) == 64
-    assert len(pub) == 64
-
-    msg = "Official Flood Evacuation Warning for Sector 4"
-    signed = sign_message(priv, msg)
-    assert len(signed["signature_hex"]) == 128
-
-    verification = verify_signature(pub, msg, signed["signature_hex"])
-    assert verification["is_valid"] is True
+    signed = sign_message(keys["private_key_hex"], "Test message")
+    assert verify_signature(keys["public_key_hex"], "Test message", signed["signature_hex"])["is_valid"]
 
 
-def test_trust_authority_lookup():
-    """Authority lookup endpoint should verify simulated registry authorities."""
-    auth_data = lookup_authority("GHMC_DISASTER")
-    assert auth_data["is_registered_authority"] is True
-    assert auth_data["score"] >= 0.85
+def test_simulated_authority_registry_is_not_official_verification():
+    authority = lookup_authority("GHMC_DISASTER")
+    assert authority["is_registered_authority"] is True
+    assert authority["is_simulated"] is True
+    report = evaluate_broadcast(BroadcastPayload(
+        sender_id="GHMC_DISASTER",
+        claimed_authority="GHMC_DISASTER",
+        claim_text="Official public safety update",
+    ))
+    assert report["verification_status"] == "unverified"
+    assert report["evidence_status"]["authority_registry"] == "simulated"
 
 
-def test_intelligence_weather_cyclone():
-    """Weather endpoint should return cyclone scenario with critical rainfall."""
+def test_weather_default_is_live_or_truthfully_unavailable(monkeypatch):
+    monkeypatch.setattr(routes_intel.weather_connector, "fetch", lambda **kwargs: {
+        "status": "unavailable",
+        "availability": "unavailable",
+        "is_simulated": False,
+        "current": {},
+        "hourly_forecast": {"time": []},
+    })
+    data = get_weather()
+    assert data["status"] == "unavailable"
+    assert data["current"] == {}
+    assert "force_cyclone_scenario" not in data
+
+
+def test_weather_scenario_is_simulated(monkeypatch):
+    monkeypatch.setattr(routes_intel.weather_connector, "fetch", lambda **kwargs: {
+        "status": "simulated",
+        "is_simulated": True,
+        "current": {"precipitation_mm": 115.0},
+        "weather_warning": "DEMO ONLY",
+    })
     data = get_weather(force_cyclone=True)
-    assert data["current"]["precipitation_mm"] >= 100.0
-    assert "CRITICAL" in data["weather_warning"]
+    assert data["status"] == "simulated"
+    assert data["is_simulated"] is True
 
 
-def test_intelligence_citizen_reports():
-    """Citizen reports endpoint should return reports from replay stream."""
-    data = get_citizen_reports(locality="Moosarambagh", limit=50)
-    assert data["matched_count"] >= 37
+def test_replay_and_analysis_are_opt_in():
+    normal = get_citizen_reports(locality="Moosarambagh")
+    assert normal["status"] == "disabled"
+    assert normal["reports"] == []
+
+    demo = get_citizen_reports(locality="Moosarambagh", limit=50, demo=True)
+    assert demo["status"] == "simulated"
+    assert demo["matched_count"] >= 37
+
+    normal_analysis = analyze_reports()
+    assert normal_analysis["intelligence_results"]["total_raw_reports"] == 0
+    assert normal_analysis["intelligence_results"]["incidents"] == []
+
+    demo_analysis = analyze_reports(demo=True, limit=100)
+    incidents = demo_analysis["intelligence_results"]["incidents"]
+    assert incidents
+    assert incidents[0]["status"] == "simulated"
+    assert incidents[0]["confidence_pct"] is None
 
 
-def test_intelligence_analyze_pipeline():
-    """Full intelligence analysis pipeline should return Critical flooding incident."""
-    data = analyze_reports(force_cyclone=True, limit=100)
-    incidents = data["intelligence_results"].get("incidents", [])
-    assert len(incidents) >= 1
-    primary = incidents[0]
-    assert primary["threat_level"] == "Critical"
-    assert primary["confidence_pct"] >= 90.0
+def test_feed_filters_normal_items_without_injecting_demo(monkeypatch):
+    monkeypatch.setattr(routes_fusion.weather_connector, "fetch", lambda **kwargs: {
+        "source": "Open-Meteo",
+        "source_url": "https://api.open-meteo.com/v1/forecast",
+        "status": "live",
+        "availability": "live",
+        "is_simulated": False,
+        "is_stale": False,
+        "retrieved_at": "2026-12-07T08:00:00Z",
+        "observed_at": "2026-12-07T07:30:00Z",
+        "location": {"name": "Hyderabad"},
+        "current": {"temperature_c": 25},
+    })
+    monkeypatch.setattr(routes_fusion.eonet_connector, "fetch", lambda **kwargs: {
+        "source": "NASA EONET",
+        "status": "unavailable",
+        "events": [],
+    })
+    monkeypatch.setattr(routes_fusion.reliefweb_connector, "fetch", lambda **kwargs: {
+        "source": "ReliefWeb",
+        "status": "disabled",
+        "reports": [],
+    })
+    result = get_unified_feed()
+    assert result["mode"] == "live_sources"
+    assert result["demo_label"] is None
+    assert len(result["items"]) == 1
+    assert result["items"][0]["verification_status"] == "unverified"
+    assert result["source_health"]
 
 
-def test_firewall_check_fake_broadcast():
-    """Firewall endpoint should quarantine the viral evacuation fake video."""
-    fake_file = settings.SAMPLES_DIR / "viral_evacuation_video.json"
-    with open(fake_file, "r", encoding="utf-8") as f:
-        payload = json.load(f)
+def test_firewall_never_creates_keyword_based_debunk():
+    result = check_broadcast({
+        "broadcast_id": "claim",
+        "sender_id": "unknown",
+        "claim_text": "The whole city is safe and all dams are normal.",
+    })
+    assert result["is_released"] is False
+    assert result["authenticity_score"] is None
+    assert result["rumor_card"]["verification_status"] == VerificationStatus.UNVERIFIED.value
+    assert result["rumor_card"]["source_url"] is None
 
-    data = check_broadcast(payload)
-    assert data["is_released"] is False
-    assert data["firewall_status"] == "QUARANTINED_FOR_REVIEW"
-    assert data["rumor_card"] is not None
 
-
-def test_cyclone_hyderabad_scenario_endpoint():
-    """
-    Full Cyclone Hyderabad benchmark scenario endpoint:
-    - Flooding incident should be Critical, >= 94% confidence
-    - Viral fake broadcast should be quarantined
-    - Rumor->Reality card should be generated
-    """
-    data = run_cyclone_scenario()
-
-    # Physical incidents
-    assert data["total_physical_incidents"] >= 1
-    primary = data["physical_incidents"][0]
-    assert primary["threat_level"] == "Critical"
-    assert primary["confidence_pct"] >= 94.0
-
-    # Information threats
-    assert data["total_information_threats"] >= 1
-    threat = data["information_threats"][0]
-    assert threat["firewall_status"] == "QUARANTINED_FOR_REVIEW"
-
-    # Rumor->Reality card generated
-    assert len(data["rumor_reality_cards"]) >= 1
-    card = data["rumor_reality_cards"][0]
-    assert "No city-wide evacuation" in card["reality_statement"]
+def test_scenario_endpoint_is_explicit_and_labeled(monkeypatch):
+    monkeypatch.setattr(routes_fusion.weather_connector, "fetch", lambda **kwargs: {
+        "source": "Synthetic demo",
+        "source_url": None,
+        "status": "simulated",
+        "availability": "simulated",
+        "is_simulated": True,
+        "retrieved_at": "2026-12-07T08:00:00Z",
+        "current": {},
+    })
+    monkeypatch.setattr(routes_fusion.eonet_connector, "fetch", lambda **kwargs: {
+        "source": "NASA EONET", "status": "unavailable", "events": [],
+    })
+    monkeypatch.setattr(routes_fusion.reliefweb_connector, "fetch", lambda **kwargs: {
+        "source": "ReliefWeb", "status": "disabled", "reports": [],
+    })
+    result = run_cyclone_scenario()
+    assert result["mode"] == "simulation"
+    assert result["demo_label"] == "SIMULATED DEMO DATA — NOT LIVE REPORTS"
+    assert all(item.get("is_simulated") for item in result["items"])

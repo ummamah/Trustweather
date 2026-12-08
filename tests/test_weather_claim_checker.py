@@ -42,6 +42,7 @@ def test_weather_claim_mismatch_is_not_a_fake_verdict():
     [
         ("Warangal", {"status": "online", "current": {"temperature_c": 30}}, "location_mismatch"),
         ("Hyderabad", {"status": "cached_benchmark", "is_simulated": True}, "simulated_data"),
+        ("Hyderabad", {"status": "stale", "is_stale": True}, "stale_data"),
         ("Hyderabad", {"status": "online", "is_simulated": False, "current": {}}, "reading_unavailable"),
     ],
 )

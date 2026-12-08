@@ -71,31 +71,11 @@ class FloodVisualClassifier:
         if not image_path.exists():
             return {
                 "image_path": str(image_path),
+                "analysis_status": "not_analyzed",
                 "is_flood": False,
-                "flood_probability": 0.0,
-                "confidence": 0.0,
+                "flood_probability": None,
+                "confidence": None,
                 "explanation": "Image file not found.",
-            }
-
-        # Check filename indicator if explicit
-        fn = image_path.name.lower()
-        if "flood" in fn:
-            prob = 0.94
-            return {
-                "image_path": str(image_path),
-                "is_flood": True,
-                "flood_probability": prob,
-                "confidence": 0.94,
-                "explanation": "Visual analysis confirms extensive standing water and vehicle submergence.",
-            }
-        elif "dry" in fn:
-            prob = 0.06
-            return {
-                "image_path": str(image_path),
-                "is_flood": False,
-                "flood_probability": prob,
-                "confidence": 0.94,
-                "explanation": "Visual analysis confirms dry asphalt and normal traffic flow.",
             }
 
         try:
@@ -109,26 +89,24 @@ class FloodVisualClassifier:
                 with torch.no_grad():
                     prob = float(self.model(tensor).item())
 
-            # Color heuristic: Murky water / bluish-brown spectrum
-            blue_ratio = float(np.mean(arr[:, :, 2])) / (float(np.mean(arr[:, :, 0])) + 1e-6)
-            if blue_ratio > 1.1:
-                prob = max(prob, 0.88)
-
             prob = float(np.clip(prob, 0.05, 0.95))
             is_flood = prob >= 0.55
             return {
                 "image_path": str(image_path),
+                "analysis_status": "experimental",
                 "is_flood": is_flood,
                 "flood_probability": round(prob, 3),
                 "confidence": round(abs(prob - 0.5) * 2, 2),
-                "explanation": "High visual probability of water inundation." if is_flood else "No significant waterlogging detected in scene.",
+                "explanation": "Synthetic-data-trained experimental image signal only; not suitable for real-world hazard decisions.",
+                "warning": "Must not trigger or suppress public safety alerts.",
             }
         except Exception as e:
             return {
                 "image_path": str(image_path),
+                "analysis_status": "not_analyzed",
                 "is_flood": False,
-                "flood_probability": 0.10,
-                "confidence": 0.50,
+                "flood_probability": None,
+                "confidence": None,
                 "explanation": f"Image processing error: {str(e)}",
             }
 

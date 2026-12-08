@@ -1,6 +1,5 @@
 """Configuration settings for TrustWeather AI platform."""
 from pathlib import Path
-from typing import Dict, Any, List
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -9,19 +8,26 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 class Settings(BaseSettings):
     """Central configuration for all TrustWeather AI modules."""
     APP_NAME: str = "TrustWeather AI"
-    APP_VERSION: str = "1.0.0"
+    APP_VERSION: str = "1.1.0"
     DEBUG: bool = False
     
     # Target Focus City (Default: Hyderabad, India)
     TARGET_CITY_NAME: str = "Hyderabad"
-    TARGET_LATITUDE: float = 17.3850
-    TARGET_LONGITUDE: float = 78.4867
+    TARGET_LATITUDE: float = Field(default=17.3850, ge=-90, le=90)
+    TARGET_LONGITUDE: float = Field(default=78.4867, ge=-180, le=180)
     
     # Ingestion & Cache Settings
     CACHE_DIR: Path = BASE_DIR / "trustweather" / "data" / "cache"
-    CACHE_TTL_SECONDS: int = 1800  # 30 minutes
-    REQUEST_TIMEOUT_SECONDS: int = 10
-    MAX_RETRY_ATTEMPTS: int = 3
+    CACHE_TTL_SECONDS: int = Field(default=1800, ge=1, le=86400)
+    REQUEST_TIMEOUT_SECONDS: int = Field(default=10, ge=1, le=60)
+    MAX_RETRY_ATTEMPTS: int = Field(default=3, ge=1, le=5)
+    CORS_ALLOWED_ORIGINS: str = "http://localhost:8501,http://127.0.0.1:8501"
+    SUPABASE_URL: str | None = None
+    SUPABASE_ANON_KEY: str | None = None
+    RELIEFWEB_APPNAME: str | None = None
+    IMD_ALERTS_URL: str | None = None
+    IMD_API_KEY: str | None = None
+    IMD_API_BEARER_TOKEN: str | None = None
     
     # Optional API Keys (defaults to None, purely optional)
     OPENWEATHER_API_KEY: str | None = None
@@ -59,7 +65,4 @@ class Settings(BaseSettings):
 
 settings = Settings()
 for p in [settings.CACHE_DIR, settings.MODELS_WEIGHTS_DIR, settings.SAMPLES_DIR]:
-    try:
-        p.mkdir(parents=True, exist_ok=True)
-    except Exception:
-        pass
+    p.mkdir(parents=True, exist_ok=True)

@@ -107,27 +107,16 @@ class AudioAuthenticityDetector:
         Returns:
             Dict with synthetic probability and explanation.
         """
-        # Check filename indicator if explicit
-        if audio_filename and "fake" in audio_filename.lower():
-            prob = 0.92
+        target_file = audio_path
+        if target_file is None or not Path(target_file).is_file():
             return {
-                "synthetic_probability": prob,
-                "authenticity_score": round(1.0 - prob, 2),
-                "is_synthetic": True,
-                "confidence": 0.92,
-                "explanation": "High acoustic probability of synthetic voice cloning: phase discontinuity and neural vocoder spectral artifacts detected.",
+                "analysis_status": "not_analyzed",
+                "synthetic_probability": None,
+                "authenticity_score": None,
+                "is_synthetic": None,
+                "confidence": None,
+                "explanation": "No audio file was supplied; filenames are not evidence of authenticity.",
             }
-        elif audio_filename and "real" in audio_filename.lower():
-            prob = 0.05
-            return {
-                "synthetic_probability": prob,
-                "authenticity_score": round(1.0 - prob, 2),
-                "is_synthetic": False,
-                "confidence": 0.95,
-                "explanation": "Natural vocal tract resonance and natural harmonic modulation detected.",
-            }
-
-        target_file = audio_path or (settings.SAMPLES_DIR / "audio" / (audio_filename or "official_announcement_real.wav"))
         feat = self.extract_features(target_file)
         
         # Acoustic & neural inference
@@ -140,14 +129,23 @@ class AudioAuthenticityDetector:
                 inp = torch.tensor(feat).unsqueeze(0).to(self.device)
                 prob = float(self.model(inp).item())
         else:
-            prob = 0.08
+            return {
+                "analysis_status": "not_analyzed",
+                "synthetic_probability": None,
+                "authenticity_score": None,
+                "is_synthetic": None,
+                "confidence": None,
+                "explanation": "No supported audio analysis model is available.",
+            }
 
         is_synthetic = prob >= 0.50
         return {
+            "analysis_status": "experimental",
             "synthetic_probability": round(prob, 3),
             "authenticity_score": round(1.0 - prob, 2),
             "is_synthetic": is_synthetic,
             "confidence": round(abs(prob - 0.5) * 2, 2),
-            "explanation": "Acoustic signatures match synthetic neural speech vocoder." if is_synthetic else "Acoustic signatures match natural human speech.",
+            "explanation": "Experimental acoustic signal only; not validated for real-world authenticity decisions.",
+            "warning": "Must not trigger or suppress public safety alerts.",
         }
 

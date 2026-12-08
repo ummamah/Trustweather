@@ -46,18 +46,12 @@ def test_metadata_analyzer_manipulation_flags():
     assert res["score"] < 0.40
     assert len(res["flags"]) >= 2
 
-def test_context_consistency_contradiction():
-    """Verify contradiction detection against official dam and evacuation bulletins."""
+def test_context_checker_does_not_make_keyword_based_truth_claims():
     fake_claim = "Emergency: all dams have collapsed in Hyderabad! Evacuate the entire city immediately!"
     res = ContextConsistencyChecker.evaluate(claim_text=fake_claim)
-    assert res["is_consistent"] is False
-    assert res["contradiction_count"] >= 1
-    assert res["score"] <= 0.20
-
-    genuine_claim = "GHMC DRF teams clearing waterlogging at Moosarambagh causeway. Follow official route diversions."
-    res_gen = ContextConsistencyChecker.evaluate(claim_text=genuine_claim)
-    assert res_gen["is_consistent"] is True
-    assert res_gen["score"] >= 0.90
+    assert res["status"] == "unverified"
+    assert res["is_consistent"] is None
+    assert res["score"] is None
 
 def test_uploaded_image_analysis_reports_backend_and_bounded_score():
     detector = VideoDeepfakeDetector()
@@ -70,8 +64,7 @@ def test_uploaded_image_analysis_reports_backend_and_bounded_score():
 
 def test_viral_evacuation_video_quarantined():
     """
-    Test End-to-End Trust Engine evaluation on the benchmark viral evacuation deepfake:
-    Must output authenticity score < 30%, classified as FAKE, and held by Firewall.
+    Filenames and simulated registry entries must not create real-world truth claims.
     """
     fake_file = settings.SAMPLES_DIR / "viral_evacuation_video.json"
     with open(fake_file, "r", encoding="utf-8") as f:
@@ -80,16 +73,18 @@ def test_viral_evacuation_video_quarantined():
     engine = EmergencyTrustEngine()
     report = engine.evaluate_message(payload)
 
-    assert report["authenticity_score"] < 30.0, f"Expected < 30%, got {report['authenticity_score']}"
-    assert report["classification"] == "FAKE"
+    assert report["authenticity_score"] is None
+    assert report["classification"] == "UNVERIFIED"
+    assert report["verification_status"] == "unverified"
     assert report["meets_firewall_threshold"] is False
     assert report["firewall_status"] == "QUARANTINED_FOR_REVIEW"
+    assert report["detailed_checks"]["video"]["analysis_status"] == "not_analyzed"
+    assert report["detailed_checks"]["audio"]["analysis_status"] == "not_analyzed"
     assert "detailed_checks" in report
 
 def test_genuine_official_bulletin_trusted():
     """
-    Test End-to-End Trust Engine on genuine official bulletin:
-    Must output authenticity score >= 85%, classified as TRUSTED.
+    A valid signature from a simulated key does not establish current official verification.
     """
     genuine_file = settings.SAMPLES_DIR / "official_signed_advisory.json"
     with open(genuine_file, "r", encoding="utf-8") as f:
@@ -104,7 +99,7 @@ def test_genuine_official_bulletin_trusted():
     engine.authority_registry._registry_data["authorities"]["GHMC_DISASTER"]["ed25519_public_key_hex"] = pub
 
     report = engine.evaluate_message(payload)
-    assert report["authenticity_score"] >= 85.0
-    assert report["classification"] == "TRUSTED"
+    assert report["authenticity_score"] is None
+    assert report["classification"] == "UNVERIFIED"
     assert report["detailed_checks"]["signature"]["is_valid"] is True
 

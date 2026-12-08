@@ -77,46 +77,26 @@ class MultimodalFusionEngine:
         rumor_cards: List[RumorToRealityCard] = []
 
         # 1. Process Physical Disaster Incidents from Module 2
-        precip = float(weather_telemetry.get("current", {}).get("precipitation_mm", 0.0))
-        # Weather signal scaled (100mm -> 1.0)
-        s_weather = min(1.0, precip / 100.0)
-
         for inc in intelligence_results.get("incidents", []):
             rep_count = inc.get("report_count", 0)
-            s_citizen = min(1.0, 0.40 + 0.02 * rep_count)
-            s_social = min(1.0, 0.35 + 0.015 * rep_count)
-            s_reputation = 0.85
-            s_geo = 0.95  # Clustered within 4km locality gazetteer
-
-            composite_conf = self.calculate_incident_confidence(
-                weather_signal=s_weather,
-                citizen_signal=s_citizen,
-                social_signal=s_social,
-                reputation_signal=s_reputation,
-                geo_signal=s_geo,
-            )
-
-            # Assign Threat Level
-            if composite_conf >= 90.0:
-                threat_lvl = ThreatLevel.CRITICAL
-            elif composite_conf >= 75.0:
-                threat_lvl = ThreatLevel.HIGH
-            elif composite_conf >= 50.0:
-                threat_lvl = ThreatLevel.MEDIUM
-            else:
-                threat_lvl = ThreatLevel.LOW
+            is_simulated = bool(weather_telemetry.get("is_simulated")) or bool(inc.get("is_simulated"))
+            threat_lvl = ThreatLevel.UNVERIFIED
 
             phys_rec = PhysicalIncidentRecord(
                 incident_id=inc.get("incident_id", "INC_01"),
                 event_type=inc.get("event_type", "flood"),
                 threat_level=threat_lvl,
-                confidence_pct=composite_conf,
-                locality=inc.get("locality", "Moosarambagh"),
-                coordinates=inc.get("centroid", {"latitude": 17.3712, "longitude": 78.5085}),
+                confidence_pct=None,
+                locality=inc.get("locality", "Location unavailable"),
+                coordinates=inc.get("centroid"),
                 citizen_reports_count=rep_count,
                 media_evidence_count=inc.get("media_evidence_count", 0),
-                weather_corroboration=inc.get("weather_corroboration", ""),
+                weather_corroboration=(
+                    "Experimental or citizen evidence only; no authoritative confirmation is linked."
+                ),
                 timestamp=time.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                status="simulated" if is_simulated else "unverified",
+                verification_status="simulation" if is_simulated else "unverified",
             )
             physical_incidents.append(phys_rec)
 

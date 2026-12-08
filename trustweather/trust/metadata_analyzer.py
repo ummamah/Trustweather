@@ -72,24 +72,23 @@ class MetadataAnalyzer:
             except Exception:
                 pass
 
-        # Calculate score
-        score = 1.0
-        if flags:
-            score -= 0.45 * len(flags)
-        if not device_model or "virtual" in str(device_model).lower():
-            score -= 0.15
-            flags.append("No authentic physical camera hardware signature detected.")
-        if not gps_present:
-            score -= 0.10
-
-        score = max(0.05, min(1.0, score))
+        evidence_present = bool(metadata_dict) or bool(image_path and Path(image_path).is_file())
+        score = None
+        if evidence_present:
+            score = max(0.05, min(1.0, 1.0 - 0.45 * len(flags)))
 
         return {
-            "score": round(score, 2),
+            "analysis_status": "analyzed" if evidence_present else "not_analyzed",
+            "score": round(score, 2) if score is not None else None,
             "flags": flags,
             "software": software_detected,
             "device_model": device_model,
             "gps_present": gps_present,
-            "explanation": "Metadata exhibits no signs of synthetic manipulation or re-encoding." if not flags else f"Metadata flags: {'; '.join(flags)}",
+            "explanation": (
+                "Metadata was not supplied; absence is not evidence of manipulation."
+                if not evidence_present
+                else "Metadata flags: " + "; ".join(flags) if flags
+                else "No manipulation indicators were found in the supplied metadata; this does not establish authenticity."
+            ),
         }
 

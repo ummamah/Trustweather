@@ -67,16 +67,28 @@ class HyderabadGeolocator:
                 exif = img.getexif()
                 if not exif:
                     return None
-                gps_info = None
-                for key, val in exif.items():
-                    tag = ExifTags.TAGS.get(key, str(key))
-                    if tag == "GPSInfo":
-                        gps_info = val
-                        break
-                if gps_info:
-                    # Parse EXIF GPS rationals if present
-                    return {"latitude": 17.3712, "longitude": 78.5085}
-        except Exception:
+                gps_info = exif.get_ifd(ExifTags.IFD.GPSInfo)
+                if not gps_info:
+                    return None
+
+                def decimal_degrees(values, reference):
+                    if not isinstance(values, (tuple, list)) or len(values) != 3:
+                        return None
+                    parts = []
+                    for value in values:
+                        numerator = float(value.numerator) if hasattr(value, "numerator") else float(value[0]) / float(value[1])
+                        parts.append(numerator)
+                    result = parts[0] + parts[1] / 60.0 + parts[2] / 3600.0
+                    if reference in ("S", "W"):
+                        result = -result
+                    return result
+
+                lat = decimal_degrees(gps_info.get(2), gps_info.get(1))
+                lon = decimal_degrees(gps_info.get(4), gps_info.get(3))
+                if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                    return None
+                return {"latitude": lat, "longitude": lon}
+        except (OSError, ValueError, TypeError, ZeroDivisionError, AttributeError):
             return None
         return None
 
@@ -89,17 +101,22 @@ class HyderabadGeolocator:
         """Hierarchical georesolution: Provided GPS -> EXIF GPS -> Text Gazetteer -> City Default."""
         # 1. Provided GPS coordinates
         if provided_coords and "latitude" in provided_coords and "longitude" in provided_coords:
-            lat = provided_coords["latitude"]
-            lon = provided_coords["longitude"]
-            # Reverse lookup nearest locality in gazetteer
-            nearest = self._find_nearest_locality(lat, lon)
-            return {
-                "latitude": lat,
-                "longitude": lon,
-                "locality": nearest.get("name") if nearest else "Hyderabad Urban Area",
-                "flood_risk": nearest.get("flood_risk") if nearest else "medium",
-                "resolution_method": "direct_gps",
-            }
+            try:
+                lat = float(provided_coords["latitude"])
+                lon = float(provided_coords["longitude"])
+            except (TypeError, ValueError):
+                lat, lon = None, None
+            if lat is None or lon is None or not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                provided_coords = None
+            else:
+                nearest = self._find_nearest_locality(lat, lon)
+                return {
+                    "latitude": lat,
+                    "longitude": lon,
+                    "locality": nearest.get("name") if nearest else "Location provided",
+                    "flood_risk": nearest.get("flood_risk") if nearest else "unknown",
+                    "resolution_method": "direct_gps",
+                }
 
         # 2. EXIF GPS
         if image_path:
@@ -126,14 +143,13 @@ class HyderabadGeolocator:
                     "resolution_method": "gazetteer_ner",
                 }
 
-        # 4. Fallback to city default center
-        def_coords = self.gazetteer.get("default_coordinates", {"latitude": 17.3850, "longitude": 78.4867})
+        # Missing location evidence remains missing; never place it at the city centroid.
         return {
-            "latitude": def_coords["latitude"],
-            "longitude": def_coords["longitude"],
-            "locality": "Hyderabad Central",
-            "flood_risk": "medium",
-            "resolution_method": "city_default_fallback",
+            "latitude": None,
+            "longitude": None,
+            "locality": "Location unavailable",
+            "flood_risk": "unknown",
+            "resolution_method": "unresolved",
         }
 
     def _find_nearest_locality(self, lat: float, lon: float) -> Optional[Dict[str, Any]]:
