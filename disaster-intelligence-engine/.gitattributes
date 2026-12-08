@@ -1,0 +1,18 @@
+# Normalise line endings. This repo has to run identically on a Windows laptop
+# and on a small always-on Linux server; CRLF sneaking into a shell script or a
+# Dockerfile breaks the container silently.
+* text=auto eol=lf
+
+# Never touch binaries.
+*.pdf binary
+*.geojson binary
+*.png binary
+*.jpg binary
+*.pt binary
+*.bin binary
+*.safetensors binary
+
+# Saved API responses must keep their exact original bytes. Line-ending
+# normalisation would change the content and break byte-for-byte comparison
+# against a live response (and any stored sha256).
+tests/fixtures/** -text

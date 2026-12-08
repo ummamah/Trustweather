@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Secrets ---
+# Never commit real credentials. Copy .env.example -> .env and fill it in.
+.env
+.env.local
+.env.*.local
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# --- Data ---
+# Datasets I download by hand (HumAID etc.) - see scripts/download_data.py
+data/raw/*
+# India district GeoJSON is ~77 MB and is downloaded manually, not committed.
+# Source: https://github.com/datta07/INDIAN-SHAPEFILES
+data/geo/*.geojson
+data/geo/derived/
+# Append-only raw API response archive written by the collectors
+data/archive/
+
+# --- ML artifacts ---
+ml/models/
+*.pt
+*.bin
+*.safetensors
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep the empty data/raw directory in the repo (its contents stay ignored).
+!data/raw/.gitkeep

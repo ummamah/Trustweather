@@ -1,0 +1,32 @@
+# Backend runtime deps.
+#
+# Floors + major-version ceilings rather than exact pins: exact pins are frozen
+# into requirements.lock.txt after the first successful `docker compose build`,
+# so the pins we commit are ones we have actually resolved rather than guessed.
+# See docs/decisions.md (D-004).
+
+# --- Web ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+python-multipart>=0.0.18,<1.0     # citizen-report image upload (Phase 1)
+websockets>=13.0,<15.0            # live incident feed (Phase 2)
+
+# --- Config ---
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+
+# --- Database ---
+sqlalchemy>=2.0.30,<3.0
+alembic>=1.13,<2.0
+psycopg[binary]>=3.2,<4.0         # psycopg 3; bundles libpq, no system deps
+geoalchemy2>=0.15,<1.0            # PostGIS column types
+
+# --- Geo ---
+shapely>=2.0,<3.0                 # point-in-polygon, dissolve, centroids
+
+# --- HTTP / scheduling (Phase 1 collectors) ---
+httpx>=0.27,<1.0
+apscheduler>=3.10,<4.0
+
+# --- Test ---
+pytest>=8.0,<9.0

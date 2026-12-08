@@ -1,0 +1,140 @@
+{
+"type": "FeatureCollection",
+  "metadata": {
+    "generated": 1787249392000,
+    "url": "https://tsunami.incois.gov.in/itews/DSSProducts/OPR/past90days.json",
+    "title": "ITEWC - Past 90 days events"
+  },
+"datasets":
+[{
+"EVID": "incois2026qmbb",
+"BULNO": 1,
+"ORIGINTIME": "2026-08-20 23:30:00",
+"MAGNITUDE": 6.8,
+"LONGITUDE": -73.52,
+"LATITUDE": -14.59,
+"DEPTH": 10,
+"REGIONNAME": "Central Peru",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026qmbb/NTWC/B1/incois2026qmbb_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026qcgu",
+"BULNO": 1,
+"ORIGINTIME": "2026-08-15 16:24:00",
+"MAGNITUDE": 6.8,
+"LONGITUDE": 98.97,
+"LATITUDE": 3.05,
+"DEPTH": 143,
+"REGIONNAME": "Northern Sumatra, Indonesia",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026qcgu/NTWC/B1/incois2026qcgu_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026qbhx",
+"BULNO": 1,
+"ORIGINTIME": "2026-08-15 03:58:00",
+"MAGNITUDE": 7.0,
+"LONGITUDE": 121.64,
+"LATITUDE": -8.32,
+"DEPTH": 3,
+"REGIONNAME": "Flores Region, Indonesia",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026qbhx/NTWC/B1/incois2026qbhx_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026qbhk",
+"BULNO": 1,
+"ORIGINTIME": "2026-08-15 03:43:00",
+"MAGNITUDE": 7.6,
+"LONGITUDE": 120.21,
+"LATITUDE": -8.20,
+"DEPTH": 10,
+"REGIONNAME": "Flores Region, Indonesia",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026qbhk/NTWC/B1/incois2026qbhk_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026qbgx",
+"BULNO": 1,
+"ORIGINTIME": "2026-08-15 03:28:00",
+"MAGNITUDE": 7.5,
+"LONGITUDE": 121.48,
+"LATITUDE": -8.52,
+"DEPTH": 10,
+"REGIONNAME": "Flores Region, Indonesia",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026qbgx/NTWC/B1/incois2026qbgx_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026ptdz",
+"BULNO": 1,
+"ORIGINTIME": "2026-08-10 18:04:00",
+"MAGNITUDE": 7.4,
+"LONGITUDE": -76.13,
+"LATITUDE": 4.92,
+"DEPTH": 10,
+"REGIONNAME": "Colombia",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026ptdz/NTWC/B1/incois2026ptdz_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026outm",
+"BULNO": 1,
+"ORIGINTIME": "2026-07-28 12:57:00",
+"MAGNITUDE": 6.7,
+"LONGITUDE": 130.78,
+"LATITUDE": 32.61,
+"DEPTH": 10,
+"REGIONNAME": "Kyushu, Japan",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026outm/NTWC/B1/incois2026outm_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026oazy",
+"BULNO": 1,
+"ORIGINTIME": "2026-07-17 20:18:00",
+"MAGNITUDE": 7.1,
+"LONGITUDE": -93.22,
+"LATITUDE": 14.24,
+"DEPTH": 10,
+"REGIONNAME": "Near Coast of Chiapas, Mexico",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026oazy/NTWC/B1/incois2026oazy_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026nppb",
+"BULNO": 1,
+"ORIGINTIME": "2026-07-11 15:56:00",
+"MAGNITUDE": 6.5,
+"LONGITUDE": -28.83,
+"LATITUDE": -55.50,
+"DEPTH": 10,
+"REGIONNAME": "South Sandwich Islands Region",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026nppb/NTWC/B1/incois2026nppb_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026mlcv",
+"BULNO": 1,
+"ORIGINTIME": "2026-06-25 04:00:00",
+"MAGNITUDE": 6.9,
+"LONGITUDE": 143.20,
+"LATITUDE": 40.53,
+"DEPTH": 10,
+"REGIONNAME": "Off East Coast of Honshu, Japan",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026mlcv/NTWC/B1/incois2026mlcv_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026mlbz",
+"BULNO": 1,
+"ORIGINTIME": "2026-06-25 03:34:00",
+"MAGNITUDE": 6.7,
+"LONGITUDE": -68.40,
+"LATITUDE": 10.40,
+"DEPTH": 10,
+"REGIONNAME": "Near Coast of Venezuela",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026mlbz/NTWC/B1/incois2026mlbz_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026matm",
+"BULNO": 1,
+"ORIGINTIME": "2026-06-19 13:22:00",
+"MAGNITUDE": 6.5,
+"LONGITUDE": 160.80,
+"LATITUDE": 52.89,
+"DEPTH": 10,
+"REGIONNAME": "Off East Coast of Kamchatka",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026matm/NTWC/B1/incois2026matm_B1_NTWC_Pub.json"
+},{
+"EVID": "incois2026luwo",
+"BULNO": 1,
+"ORIGINTIME": "2026-06-16 08:57:00",
+"MAGNITUDE": 6.7,
+"LONGITUDE": 120.30,
+"LATITUDE": -1.15,
+"DEPTH": 10,
+"REGIONNAME": "Sulawesi, Indonesia",
+"detail":"https://tsunami.incois.gov.in/itews/DSSProducts/OPR/incois2026luwo/NTWC/B1/incois2026luwo_B1_NTWC_Pub.json"
+}]
+}

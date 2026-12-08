@@ -1,0 +1,102 @@
+# TrustWeather - Disaster Intelligence Engine
+#
+# Four services. The important structural choice is that `collectors` is a
+# SEPARATE container from `api`: the dashboard can be rebuilt or restarted
+# without interrupting 24/7 data collection. See docs/decisions.md (D-002).
+#
+#   cp .env.example .env      # once
+#   docker compose up -d --build
+#   curl http://localhost:8000/api/health
+
+name: trustweather
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: tw_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trustweather}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trustweather}
+      POSTGRES_DB: ${POSTGRES_DB:-trustweather}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      # Other services wait on this so they never race the DB on boot.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trustweather} -d ${POSTGRES_DB:-trustweather}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  api:
+    build:
+      context: ./backend
+    container_name: tw_api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-trustweather}:${POSTGRES_PASSWORD:-trustweather}@db:5432/${POSTGRES_DB:-trustweather}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+      - archive_data:/data/archive
+    # Migrations run once here, then the app starts. The collectors container
+    # deliberately does NOT migrate, so there is a single schema owner.
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  collectors:
+    build:
+      context: ./backend
+    container_name: tw_collectors
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-trustweather}:${POSTGRES_PASSWORD:-trustweather}@db:5432/${POSTGRES_DB:-trustweather}
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+      - archive_data:/data/archive
+    # Phase 0: the scheduler starts and idles with zero jobs registered.
+    # Phase 1 registers the real collector jobs.
+    command: python -m app.collectors.scheduler
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: tw_frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      # Browser-side calls go to the host-published API port.
+      VITE_API_BASE: http://localhost:${API_PORT:-8000}
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      # Keep the image's node_modules; don't let the host bind mount hide it.
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0 --port 5173
+
+volumes:
+  db_data:
+  archive_data:
