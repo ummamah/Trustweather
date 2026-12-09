@@ -20,7 +20,7 @@ from app.db.session import get_db
 router = APIRouter()
 settings = get_settings()
 
-APP_VERSION = "0.1.0-phase0"
+APP_VERSION = "0.2.0-prototype"
 
 # Derived from the models rather than hard-coded, so adding a table in a later
 # phase automatically extends this check instead of silently passing.
@@ -38,34 +38,32 @@ def liveness() -> dict:
 
 
 @router.get("/api/health", tags=["health"])
-def readiness(db: Session = Depends(get_db)) -> dict:
+def readiness(db: Session | None = Depends(get_db)) -> dict:
     """Is the process up *and* able to serve? Checks DB + PostGIS."""
     db_ok = False
     postgis_version: str | None = None
     error: str | None = None
     present: set[str] = set()
 
-    try:
-        db.execute(text("SELECT 1"))
-        db_ok = True
+    if db is None:
+        error = "PostgreSQL driver is unavailable; database readiness cannot be checked."
+    else:
+        try:
+            db.execute(text("SELECT 1"))
+            db_ok = True
 
-        # PostGIS is not optional for us: state colouring and point-in-polygon
-        # both depend on it, so a missing extension is a hard failure.
-        row = db.execute(text("SELECT PostGIS_Lib_Version()")).scalar()
-        postgis_version = str(row) if row else None
+            row = db.execute(text("SELECT PostGIS_Lib_Version()")).scalar()
+            postgis_version = str(row) if row else None
 
-        # Only our own tables, by name. A raw count of information_schema would
-        # also sweep in PostGIS's spatial_ref_sys table and its two views, which
-        # tells us nothing about whether OUR migrations actually ran.
-        rows = db.execute(
-            text(
-                "SELECT table_name FROM information_schema.tables "
-                "WHERE table_schema = 'public' AND table_type = 'BASE TABLE'"
-            )
-        ).scalars()
-        present = set(rows)
-    except Exception as exc:  # surfaced to the dashboard, not swallowed
-        error = f"{type(exc).__name__}: {exc}"
+            rows = db.execute(
+                text(
+                    "SELECT table_name FROM information_schema.tables "
+                    "WHERE table_schema = 'public' AND table_type = 'BASE TABLE'"
+                )
+            ).scalars()
+            present = set(rows)
+        except Exception as exc:  # surfaced to the dashboard, not swallowed
+            error = f"{type(exc).__name__}: {exc}"
 
     missing = sorted(EXPECTED_TABLES - present)
     schema_ok = db_ok and not missing

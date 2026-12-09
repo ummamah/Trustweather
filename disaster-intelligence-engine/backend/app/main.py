@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import health
+from app.api import health, national, trust
 from app.config import get_settings
 
 settings = get_settings()
@@ -97,6 +97,8 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(health.router)
+    app.include_router(national.router)
+    app.include_router(trust.router)
 
     @app.get("/api/attributions", tags=["meta"])
     def attributions() -> dict:

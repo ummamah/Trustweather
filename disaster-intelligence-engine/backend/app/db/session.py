@@ -14,22 +14,39 @@ from app.config import get_settings
 
 settings = get_settings()
 
-engine = create_engine(
-    settings.database_url,
-    # Collectors hold connections open for hours between polls; without this a
-    # stale socket surfaces as a random OperationalError on the next fetch.
-    pool_pre_ping=True,
-    pool_size=5,
-    max_overflow=10,
-    future=True,
-)
-
-SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+_session_factory: sessionmaker[Session] | None = None
 
 
-def get_db() -> Iterator[Session]:
+def SessionLocal() -> Session:
+    """Create the database engine only when a DB-backed endpoint is requested."""
+    global _session_factory
+    if _session_factory is None:
+        engine = create_engine(
+            settings.database_url,
+            # Collectors hold connections open for hours between polls; without
+            # this a stale socket surfaces as a random OperationalError.
+            pool_pre_ping=True,
+            pool_size=5,
+            max_overflow=10,
+            future=True,
+        )
+        _session_factory = sessionmaker(
+            bind=engine,
+            autoflush=False,
+            expire_on_commit=False,
+        )
+    return _session_factory()
+
+
+def get_db() -> Iterator[Session | None]:
     """FastAPI dependency: one session per request, always closed."""
-    db = SessionLocal()
+    try:
+        db = SessionLocal()
+    except ImportError:
+        # Database-independent prototype routes can still run when the optional
+        # PostgreSQL driver cannot load. Readiness reports this as degraded.
+        yield None
+        return
     try:
         yield db
     finally:

@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     archive_dir: str = "/data/archive"
     archive_compress_after_days: int = 7
 
-    # ---------- Source endpoints (Phase 1) ----------
+    # ---------- Source endpoints (on-demand prototype requests) ----------
     imd_cap_rss_url: str = "https://cap-sources.s3.amazonaws.com/in-imd-en/rss.xml"
     # SACHET is built but disabled (decision D-014): NDMA issues the CAP feed
     # identifier per agency and we could not obtain one. The collector must check
